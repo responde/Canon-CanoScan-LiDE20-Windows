@@ -1,4 +1,4 @@
-# ScannerCanoScan
+# Driver para Canon LIDE20 funcional en mi ordenador con instalable..
 
 **Free, open-source scanning software for Windows 10/11 (64-bit) for old USB scanners based on the National Semiconductor LM9831/LM9832/LM9833 chips** — such as the Canon CanoScan N670U — that never got official 64-bit Windows drivers.
 
