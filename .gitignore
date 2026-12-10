@@ -1,0 +1,49 @@
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+!ScannerCanoScan.spec
+
+# Binaries distributed via GitHub Releases
+ScannerCanoScan.exe
+zadig.exe
+
+# Python
+__pycache__/
+*.pyc
+
+# Scan output
+Scans/
+Scansioni/
+
+# Local tooling
+.claude/
+
+# Local scratch
+*.tmp
+*.o
+*_test.exe
+*_test.ds
+
+# Installer output
+Output/
+
+# Backups and duplicate folders
+*.backup
+twain-samples - copia/
+
+# TWAIN test files
+TWAIN_Test/CanoScanLiDE20_diagnostico.ds
+TWAIN_Test/CanoScanLiDE20_original_backup.ds
+TWAIN_Test/CanoScanLiDE20_test*.ds
+TWAIN_Test/build_headless/
+
+# Ejecutables de pruebas SANE
+twain-sane/test_sane.exe
+twain-sane/test_sane2.exe
+
+twain-sane/prueba.png
+
+# Copias de seguridad del código TWAIN
+twain-samples/**/*.bak
+twain-samples/**/*.original
