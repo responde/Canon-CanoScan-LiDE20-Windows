@@ -1,12 +1,12 @@
-<#
+﻿<#
 .SYNOPSIS
     Compila el controlador TWAIN Canon CanoScan LiDE 20 y genera su instalador.
 
 .DESCRIPTION
-    Procedimiento real de compilaciÃ³n:
-      1. Compila individualmente los 17 mÃ³dulos C++ con MinGW-w64 x64.
+    Procedimiento real de compilaciÃƒÂ³n:
+      1. Compila individualmente los 17 mÃƒÂ³dulos C++ con MinGW-w64 x64.
       2. Enlaza los objetos con TWAINDS.def y FreeImage.lib.
-      3. Comprueba arquitectura x64 y exportaciÃ³n DS_Entry.
+      3. Comprueba arquitectura x64 y exportaciÃƒÂ³n DS_Entry.
       4. Publica el controlador en TWAIN_Test conservando el anterior.
       5. Compila CanonLiDE20_Setup.iss con Inno Setup 7.
 
@@ -67,7 +67,7 @@ $mingw = Get-ChildItem $mingwPackages -Directory -Filter "BrechtSanders.WinLibs*
     Select-Object -First 1
 
 if (-not $mingw) {
-    throw "No se encuentra la instalaciÃ³n WinLibs MinGW-w64."
+    throw "No se encuentra la instalaciÃƒÂ³n WinLibs MinGW-w64."
 }
 
 $bin = Join-Path $mingw.FullName "mingw64\bin"
@@ -140,7 +140,7 @@ if ($doTwain) {
 
     foreach ($file in $files) {
         if (-not (Test-Path $file)) {
-            throw "Falta el mÃ³dulo C++: $file"
+            throw "Falta el mÃƒÂ³dulo C++: $file"
         }
     }
 }
@@ -164,7 +164,7 @@ if ($doInstaller) {
 }
 
 # ----------------------------------------------------------------------
-# CompilaciÃ³n de los 17 mÃ³dulos TWAIN
+# CompilaciÃƒÂ³n de los 17 mÃƒÂ³dulos TWAIN
 # ----------------------------------------------------------------------
 
 if ($doTwain) {
@@ -174,7 +174,7 @@ if ($doTwain) {
 
     New-Item -ItemType Directory -Force -Path $objDir | Out-Null
 
-    # Solo se limpia la carpeta exclusiva de objetos de esta compilaciÃ³n.
+    # Solo se limpia la carpeta exclusiva de objetos de esta compilaciÃƒÂ³n.
     Get-ChildItem $objDir -File -Filter "*.o" -ErrorAction SilentlyContinue |
         Remove-Item -Force
 
@@ -198,7 +198,7 @@ if ($doTwain) {
         & $gxx @flags -c $file -o $obj
 
         if ($LASTEXITCODE -ne 0) {
-            throw "Error compilando el mÃ³dulo: $file"
+            throw "Error compilando el mÃƒÂ³dulo: $file"
         }
 
         if (-not (Test-Path $obj)) {
@@ -213,7 +213,7 @@ if ($doTwain) {
     )
 
     if ($objects.Count -ne $files.Count) {
-        throw "NÃºmero incorrecto de objetos: $($objects.Count). Esperados: $($files.Count)."
+        throw "NÃƒÂºmero incorrecto de objetos: $($objects.Count). Esperados: $($files.Count)."
     }
 
     # ------------------------------------------------------------------
@@ -241,11 +241,11 @@ if ($doTwain) {
     }
 
     if ((Get-Item $candidate).Length -eq 0) {
-        throw "El controlador generado estÃ¡ vacÃ­o."
+        throw "El controlador generado estÃƒÂ¡ vacÃƒÂ­o."
     }
 
     # ------------------------------------------------------------------
-    # ValidaciÃ³n de arquitectura y exportaciÃ³n
+    # ValidaciÃƒÂ³n de arquitectura y exportaciÃƒÂ³n
     # ------------------------------------------------------------------
 
     Write-Host "`n=== VALIDANDO CONTROLADOR ===" -ForegroundColor Cyan
@@ -263,14 +263,14 @@ if ($doTwain) {
     $exports = (& $objdump -p $candidate 2>&1 | Out-String)
 
     if ($LASTEXITCODE -ne 0 -or $exports -notmatch "DS_Entry") {
-        throw "No se encuentra la exportaciÃ³n TWAIN DS_Entry."
+        throw "No se encuentra la exportaciÃƒÂ³n TWAIN DS_Entry."
     }
 
     Write-Host "Arquitectura x64: correcta" -ForegroundColor Green
-    Write-Host "ExportaciÃ³n DS_Entry: correcta" -ForegroundColor Green
+    Write-Host "ExportaciÃƒÂ³n DS_Entry: correcta" -ForegroundColor Green
 
     # ------------------------------------------------------------------
-    # PublicaciÃ³n segura del controlador funcional
+    # PublicaciÃƒÂ³n segura del controlador funcional
     # ------------------------------------------------------------------
 
     Write-Host "`n=== PUBLICANDO CONTROLADOR ===" -ForegroundColor Cyan
@@ -287,7 +287,7 @@ if ($doTwain) {
         }
 
         Copy-Item $functionalDs $backup
-        Write-Host "VersiÃ³n anterior guardada en: $backup" -ForegroundColor Yellow
+        Write-Host "VersiÃƒÂ³n anterior guardada en: $backup" -ForegroundColor Yellow
     }
 
     Move-Item $newDs $functionalDs -Force
@@ -299,7 +299,7 @@ if ($doTwain) {
 }
 
 # ----------------------------------------------------------------------
-# GeneraciÃ³n del instalador Inno Setup
+# GeneraciÃƒÂ³n del instalador Inno Setup
 # ----------------------------------------------------------------------
 
 if ($doInstaller) {
@@ -323,3 +323,4 @@ if ($doInstaller) {
 }
 
 Write-Host "`n=== PROCESO TERMINADO ===" -ForegroundColor Green
+
