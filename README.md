@@ -3,6 +3,7 @@
 Controlador TWAIN de 64 bits para recuperar el funcionamiento del escáner **Canon CanoScan LiDE 20** en Windows 10 y Windows 11.
 
 El proyecto integra el backend SANE con un controlador TWAIN propio para permitir que aplicaciones compatibles con TWAIN puedan utilizar el escáner.
+basado en https://github.com/3Visualcode/ScannerCanoScan
 
 ## Estado del proyecto
 
