@@ -104,3 +104,34 @@ Antes de redistribuir los componentes compilados, deben respetarse las condicion
 ## Objetivo
 
 Recuperar la utilidad de un escáner Canon CanoScan LiDE 20 antiguo en sistemas Windows actuales mediante una integración TWAIN y SANE.
+### Compilación
+
+El proyecto incluye el script `build.ps1` para automatizar la compilación del controlador TWAIN y la generación del instalador.
+
+**Herramientas necesarias:**
+
+- Windows 10 o Windows 11 de 64 bits.
+- MinGW-w64 de 64 bits, con compilador `g++`.
+- Inno Setup 7 para generar el instalador.
+
+**Compilar el controlador TWAIN:**
+
+```powershell
+.\build.ps1 -TwainOnly
+```
+
+**Generar el instalador:**
+
+```powershell
+.\build.ps1 -InstallerOnly
+```
+
+El instalador generado se guarda en:
+
+```text
+Output\CanonLiDE20_Setup.exe
+```
+
+El script permite compilar el controlador y generar el instalador por separado. No recompila las dependencias de SANE ni FreeImage.
+
+La compilación del controlador valida la arquitectura x64 y la exportación TWAIN `DS_Entry`. Estas comprobaciones no sustituyen las pruebas de funcionamiento con el escáner físico.
