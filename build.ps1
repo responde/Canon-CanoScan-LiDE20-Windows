@@ -1,14 +1,12 @@
-
-@'
 <#
 .SYNOPSIS
     Compila el controlador TWAIN Canon CanoScan LiDE 20 y genera su instalador.
 
 .DESCRIPTION
-    Procedimiento real de compilación:
-      1. Compila individualmente los 17 módulos C++ con MinGW-w64 x64.
+    Procedimiento real de compilaciÃ³n:
+      1. Compila individualmente los 17 mÃ³dulos C++ con MinGW-w64 x64.
       2. Enlaza los objetos con TWAINDS.def y FreeImage.lib.
-      3. Comprueba arquitectura x64 y exportación DS_Entry.
+      3. Comprueba arquitectura x64 y exportaciÃ³n DS_Entry.
       4. Publica el controlador en TWAIN_Test conservando el anterior.
       5. Compila CanonLiDE20_Setup.iss con Inno Setup 7.
 
@@ -69,7 +67,7 @@ $mingw = Get-ChildItem $mingwPackages -Directory -Filter "BrechtSanders.WinLibs*
     Select-Object -First 1
 
 if (-not $mingw) {
-    throw "No se encuentra la instalación WinLibs MinGW-w64."
+    throw "No se encuentra la instalaciÃ³n WinLibs MinGW-w64."
 }
 
 $bin = Join-Path $mingw.FullName "mingw64\bin"
@@ -111,7 +109,7 @@ if ($doTwain) {
         (Join-Path $external "lib\win64\FreeImage.lib"),
         (Join-Path $external "bin\win64\FreeImage.dll"),
         (Join-Path $external "include"),
-        (Join-Path $twainRoot "pub\include")
+        (Join-Path $twainRoot "pub\external\include")
     )
 
     foreach ($path in $required) {
@@ -142,7 +140,7 @@ if ($doTwain) {
 
     foreach ($file in $files) {
         if (-not (Test-Path $file)) {
-            throw "Falta el módulo C++: $file"
+            throw "Falta el mÃ³dulo C++: $file"
         }
     }
 }
@@ -166,7 +164,7 @@ if ($doInstaller) {
 }
 
 # ----------------------------------------------------------------------
-# Compilación de los 17 módulos TWAIN
+# CompilaciÃ³n de los 17 mÃ³dulos TWAIN
 # ----------------------------------------------------------------------
 
 if ($doTwain) {
@@ -176,7 +174,7 @@ if ($doTwain) {
 
     New-Item -ItemType Directory -Force -Path $objDir | Out-Null
 
-    # Solo se limpia la carpeta exclusiva de objetos de esta compilación.
+    # Solo se limpia la carpeta exclusiva de objetos de esta compilaciÃ³n.
     Get-ChildItem $objDir -File -Filter "*.o" -ErrorAction SilentlyContinue |
         Remove-Item -Force
 
@@ -188,7 +186,7 @@ if ($doTwain) {
         "-I$src",
         "-I$common",
         "-I$(Join-Path $external 'include')",
-        "-I$(Join-Path $twainRoot 'pub\include')"
+        "-I$(Join-Path $twainRoot 'pub\external\include')"
     )
 
     foreach ($file in $files) {
@@ -200,7 +198,7 @@ if ($doTwain) {
         & $gxx @flags -c $file -o $obj
 
         if ($LASTEXITCODE -ne 0) {
-            throw "Error compilando el módulo: $file"
+            throw "Error compilando el mÃ³dulo: $file"
         }
 
         if (-not (Test-Path $obj)) {
@@ -215,7 +213,7 @@ if ($doTwain) {
     )
 
     if ($objects.Count -ne $files.Count) {
-        throw "Número incorrecto de objetos: $($objects.Count). Esperados: $($files.Count)."
+        throw "NÃºmero incorrecto de objetos: $($objects.Count). Esperados: $($files.Count)."
     }
 
     # ------------------------------------------------------------------
@@ -243,11 +241,11 @@ if ($doTwain) {
     }
 
     if ((Get-Item $candidate).Length -eq 0) {
-        throw "El controlador generado está vacío."
+        throw "El controlador generado estÃ¡ vacÃ­o."
     }
 
     # ------------------------------------------------------------------
-    # Validación de arquitectura y exportación
+    # ValidaciÃ³n de arquitectura y exportaciÃ³n
     # ------------------------------------------------------------------
 
     Write-Host "`n=== VALIDANDO CONTROLADOR ===" -ForegroundColor Cyan
@@ -265,14 +263,14 @@ if ($doTwain) {
     $exports = (& $objdump -p $candidate 2>&1 | Out-String)
 
     if ($LASTEXITCODE -ne 0 -or $exports -notmatch "DS_Entry") {
-        throw "No se encuentra la exportación TWAIN DS_Entry."
+        throw "No se encuentra la exportaciÃ³n TWAIN DS_Entry."
     }
 
     Write-Host "Arquitectura x64: correcta" -ForegroundColor Green
-    Write-Host "Exportación DS_Entry: correcta" -ForegroundColor Green
+    Write-Host "ExportaciÃ³n DS_Entry: correcta" -ForegroundColor Green
 
     # ------------------------------------------------------------------
-    # Publicación segura del controlador funcional
+    # PublicaciÃ³n segura del controlador funcional
     # ------------------------------------------------------------------
 
     Write-Host "`n=== PUBLICANDO CONTROLADOR ===" -ForegroundColor Cyan
@@ -289,7 +287,7 @@ if ($doTwain) {
         }
 
         Copy-Item $functionalDs $backup
-        Write-Host "Versión anterior guardada en: $backup" -ForegroundColor Yellow
+        Write-Host "VersiÃ³n anterior guardada en: $backup" -ForegroundColor Yellow
     }
 
     Move-Item $newDs $functionalDs -Force
@@ -301,7 +299,7 @@ if ($doTwain) {
 }
 
 # ----------------------------------------------------------------------
-# Generación del instalador Inno Setup
+# GeneraciÃ³n del instalador Inno Setup
 # ----------------------------------------------------------------------
 
 if ($doInstaller) {
@@ -325,15 +323,3 @@ if ($doInstaller) {
 }
 
 Write-Host "`n=== PROCESO TERMINADO ===" -ForegroundColor Green
-'@ | Set-Content .\build.ps1 -Encoding UTF8
-```
-
-**De momento no ejecutes la compilación.** Primero vamos a comprobar que el archivo se ha escrito correctamente y que PowerShell reconoce su sintaxis.
-
-Ejecuta solamente:
-
-```powershell
-Get-Item .\build.ps1 | Select-Object FullName, Length
-```
-
-Después haremos la comprobación sintáctica y empezaremos con `.\build.ps1 -TwainOnly`, sin generar todavía el instalador.
